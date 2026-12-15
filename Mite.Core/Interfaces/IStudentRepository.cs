@@ -6,6 +6,9 @@ namespace Mite.Core.Interfaces
     {
         Task<List<Student>> GetAllAsync();
         Task AddAsync(Student student);
+        Task AddAsync(Student student);
+        Task UpdateAsync(Student student);
+        Task DeleteAsync(Student student);
 
     }
 }
