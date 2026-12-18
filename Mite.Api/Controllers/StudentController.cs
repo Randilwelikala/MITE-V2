@@ -11,23 +11,23 @@ namespace Mite.Api.Controllers;
 public class StudentController(IStudentRepository repository) : ControllerBase
 {
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<StudentResponse>>> GetAll();
+    public async Task<ActionResult<IEnumerable<StudentResponse>>> GetAll()
     {
-    var students = await repository.GetAllAsync(); 
-    var response = students.Select(s => new StudentResponse(s.Id, s.Name, sbyte.Grade));
-    Return Ok(response);
+    var students = await repository.GetAllAsync();
+        var response = students.Select(s => new StudentResponse(s.Id, s.Name, s.Grade));
+    return Ok(response);
     }
 [HttpPost]
-public async task<ActionResult<StudentResponse>>Create(CreateStudentRequest request )
+public async Task<ActionResult<StudentResponse>> Create(CreateStudentRequest request )
     {
-        var Student = new Student
+        var student = new Student
         {
             Name = request.Name.Trim(),
             Grade = request.Grade.Trim()
         };
-        await repository.AddAsync(student);
-        var response = new StudentResponse(Student.Id, Student.Name, Student.Grade);
-        return Created($"/api/students/{Student.Id}", respone);
+        await repository.AddAsync(student)
+        var response = new StudentResponse(student.Id, student.Name, student.Grade);
+        return Created($"/api/students/{student.Id}", response);
     }
 
 }
