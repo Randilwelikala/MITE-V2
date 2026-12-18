@@ -25,7 +25,7 @@ public async Task<ActionResult<StudentResponse>> Create(CreateStudentRequest req
             Name = request.Name.Trim(),
             Grade = request.Grade.Trim()
         };
-        await repository.AddAsync(student)
+        await repository.AddAsync(student);
         var response = new StudentResponse(student.Id, student.Name, student.Grade);
         return Created($"/api/students/{student.Id}", response);
     }
