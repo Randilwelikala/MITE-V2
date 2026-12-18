@@ -13,8 +13,8 @@ public class StudentController(IStudentRepository repository) : ControllerBase
     [HttpGet]
     public async Task<ActionResult<IEnumerable<StudentResponse>>> GetAll();
     {
-
-    VAR response = Student.Select(s => new StudentResponse(s.Id, s.Name, sbyte.Grade));
+    var students = await repository.GetAllAsync(); 
+    var response = students.Select(s => new StudentResponse(s.Id, s.Name, sbyte.Grade));
     Return Ok(response);
     }
 [HttpPost]
