@@ -18,6 +18,13 @@ namespace Mite.Infrastructure.Repositories
             await context.Students.AddAsync(student);
             await context.SaveChangesAsync();
         }
-           
+
+        public async Task UpdateAsync(Student student)
+        {
+            context.Students.Update(student);
+            await context.SaveChangesAsync();
+        }
+
+
     }
 }
