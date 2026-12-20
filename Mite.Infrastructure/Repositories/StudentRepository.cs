@@ -24,7 +24,12 @@ namespace Mite.Infrastructure.Repositories
             context.Students.Update(student);
             await context.SaveChangesAsync();
         }
+        public async Task<Student?> GetByIdAsync(int id) 
+        {
+            return await context.Students.FindAsync(id);
 
+
+        }
 
     }
 }
