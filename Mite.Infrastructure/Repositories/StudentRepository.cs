@@ -11,7 +11,7 @@ namespace Mite.Infrastructure.Repositories
         {
             return await context.Students
                 .AsNoTracking()
-                .ToListAsync();
+                .ToListAsync(); ;
         }
         public async Task AddAsync(Student student)
         {
