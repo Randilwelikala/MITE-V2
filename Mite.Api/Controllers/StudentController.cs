@@ -1,6 +1,4 @@
-﻿using System.Reflection.Metadata.Ecma335;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore.Migrations.Operations;
+﻿using Microsoft.AspNetCore.Mvc;
 using Mite.Api.DTOs;
 using Mite.Core.Entities;
 using Mite.Core.Interfaces;
@@ -19,6 +17,18 @@ public class StudentController(IStudentRepository repository) : ControllerBase
             var response = students.Select(s => new StudentResponse(s.Id, s.Name, s.Grade));
             return Ok(response);
         }
+    [HttpGet("{id:int}")]
+    public async Task<ActionResult<StudentResponse>> GetById(int id)
+    {
+        var student = await repository.GetByIdAsync(id);
+        if(student is null)
+        {
+            return NotFound();
+        }
+        var response = new StudentResponse(student.Id, student.Name, student.Grade);
+        return Ok(response);
+    }
+
 
 
     [HttpPost]
