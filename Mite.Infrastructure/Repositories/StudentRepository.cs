@@ -30,6 +30,11 @@ namespace Mite.Infrastructure.Repositories
 
 
         }
+        public async Task Delete(int id)
+        {
+            context.Students.Delete(student);
+        }
+
 
     }
 }
