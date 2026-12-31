@@ -35,6 +35,7 @@ public class StudentController(IStudentRepository repository) : ControllerBase
     public async Task<ActionResult<StudentResponse>> Create(CreateStudentRequest request)
     {
         var student = new Student
+        var
         {
             Name = request.Name.Trim(),
             Grade = request.Grade.Trim()
